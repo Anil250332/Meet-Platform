@@ -1,22 +1,22 @@
 
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const { AccessToken } = require('livekit-server-sdk');
 
 const app = express();
 const PORT = 5000;
 
-// Must match the key and secret in docker-compose.yml
-const LIVEKIT_API_KEY = 'key';
-const LIVEKIT_API_SECRET = 'secret';
+// These keys must match livekit.yaml
+const LIVEKIT_API_KEY = 'APIxK75HSmuMu5K';
+const LIVEKIT_API_SECRET = 'fF5uqHwFLxN56V8ZHLrYetFA0pVVot7gaNM0lRMAiWF';
 
 app.use(cors());
 app.use(express.json());
 
-// Health check route
-app.get('/', (req, res) => {
-  res.json({ status: 'LiveKit token server is running!' });
-});
+// Serve the built React application
+const publicFolder = path.join(__dirname, 'public');
+app.use(express.static(publicFolder));
 
 // Generate a LiveKit access token for a Host or Student
 app.post('/get-token', async (req, res) => {
@@ -53,6 +53,11 @@ app.post('/get-token', async (req, res) => {
     console.error('Error creating token:', error);
     res.status(500).json({ error: 'Failed to generate token' });
   }
+});
+
+// Return the React entry page for client-side routes
+app.use((req, res) => {
+  res.sendFile(path.join(publicFolder, 'index.html'));
 });
 
 app.listen(PORT, () => {

@@ -1,0 +1,4 @@
+node_modules
+fontend/dist
+backend/public
+.ssh

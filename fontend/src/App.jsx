@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { LiveKitRoom, VideoConference } from '@livekit/components-react';
 import '@livekit/components-styles';
 
-// Local LiveKit server WebSocket URL and Express backend URL
-const LIVEKIT_URL = 'ws://localhost:7880';
-const BACKEND_URL = 'http://localhost:5000';
+const LIVEKIT_URL = `wss://${window.location.host}`;
+const BACKEND_URL = '';
 
 export default function App() {
   const [name, setName] = useState('');
